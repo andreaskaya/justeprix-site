@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JustePrix — les vrais prix en RDC</title>
+<meta name="description" content="Prix des aliments, produits et services en RDC (Kinshasa d'abord). Aucun prix inventé : source datée, estimation ou prix non disponible.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>JustePrix</h1>
+  <p data-i18n="tagline"></p>
+  <button id="lang-toggle" data-i18n="lang"></button>
+</header>
+
+<main>
+  <div class="golden">⚠️ <span data-i18n="goldenRule"></span></div>
+
+  <form id="search-form" class="search card">
+    <div>
+      <label for="article" data-i18n="article"></label>
+      <input id="article" type="text" data-i18n-ph="articlePh" required>
+    </div>
+    <div>
+      <label for="qty" data-i18n="quantity"></label>
+      <input id="qty" type="number" min="0.5" step="0.5" value="1">
+    </div>
+    <div>
+      <label for="unit" data-i18n="unit"></label>
+      <select id="unit"></select>
+    </div>
+    <div>
+      <label for="place" data-i18n="place"></label>
+      <select id="place"></select>
+    </div>
+    <button type="submit" class="btn" data-i18n="go"></button>
+  </form>
+
+  <section id="result"></section>
+
+  <h2 data-i18n="contribute"></h2>
+  <form id="contrib-form" class="card">
+    <div class="search">
+      <div>
+        <label for="c-article" data-i18n="article"></label>
+        <input id="c-article" type="text" required>
+      </div>
+      <div>
+        <label for="c-price" data-i18n="price"></label>
+        <input id="c-price" type="number" min="1" step="1" required>
+      </div>
+      <button type="submit" class="btn" data-i18n="submit"></button>
+    </div>
+    <p class="muted" data-i18n="contribNote"></p>
+  </form>
+
+  <h2 data-i18n="list"></h2>
+  <div class="card"><div id="list-items"></div></div>
+
+  <h2 data-i18n="plans"></h2>
+  <div class="card">
+    <table class="plans">
+      <tr><th>Plan</th><th>Prix/mois</th><th>Articles</th><th>Recherches/jour</th></tr>
+      <tr><td><strong>Basique</strong></td><td>Gratuit</td><td>2</td><td>5</td></tr>
+      <tr><td><strong>Économique</strong></td><td>2,2 USD</td><td>10</td><td>30</td></tr>
+      <tr><td><strong>Premium</strong></td><td>7,5 USD</td><td>50</td><td>100</td></tr>
+      <tr><td><strong>VIP</strong></td><td>20 USD</td><td>Illimité</td><td>Illimité</td></tr>
+    </table>
+    <p class="muted" data-i18n="plansNote"></p>
+  </div>
+
+  <h2 data-i18n="sources"></h2>
+  <div class="card sources">
+    <ol>
+      <li>Commerçants et contributions locales</li>
+      <li><a href="https://data.humdata.org/dataset/wfp-food-prices-for-democratic-republic-of-the-congo" target="_blank" rel="noopener">PAM/WFP — prix alimentaires RDC</a> (HDX, CC BY-IGO)</li>
+      <li>Taux de change : <a href="https://www.bcc.cd/marche-des-changes/cours-de-change" target="_blank" rel="noopener">Banque Centrale du Congo</a></li>
+    </ol>
+    <p class="muted">Si aucune source fiable : « Prix non disponible ». Gobelet, sakombi et tas n'ont pas d'équivalence officielle — jamais convertis.</p>
+  </div>
+</main>
+
+<footer>
+  JustePrix — site statique · Données PAM/WFP : CC BY-IGO (source affichée dans chaque résultat) · MIT
+</footer>
+
+<script src="data/prices.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
